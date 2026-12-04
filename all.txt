@@ -1,0 +1,67 @@
+Lab 07
+
+
+
+Lab 10
+
+show ip ospf interface
+check an interface's OSPF cost using
+
+Loopback interface
+interface loopback 0
+ip address 1.1.1.1 255.255.255.255
+
+show controllers serial 2/0
+to check which is the DCE or the DTE side in router 
+
+verify router interfaces 
+show ip interface brief
+
+OSPF
+
+Command used to enable OSPF
+router ospf [ospf process 1]
+
+OSPF Network Command 
+network [network-address] [wildcard-mask] area [area-number]
+
+verify OSPF success, see routing tables, we can sheck when ospf converges
+show ip route
+
+verify OSPF neighbors
+show ip ospf neighbor
+
+BGP
+
+enable BGP, his starts BGP on the router and identifies it as belonging to AS 1.
+router bgp [AS-number]
+
+specify a BGP neighbor, This tells the local BGP router to establish a BGP session with the router whose IP address is [neighbor-IP-Address] and which belongs to AS [neighbor-as]
+neighbor [neighbor-IP-Address] remote-as [neighbor-AS]
+
+advertise the network, This tells BGP to originate an advertisement for 10.0.0.0/8, provided an exact matching route exists in the local IP routing table
+network [network-ip-address] mask [subnet-mask]
+
+Check BGP session status, show that bgp routers are communicating 
+show ip bgp summary
+
+display bgp table
+show ip bgp
+
+
+Lab 12 
+
+show vlan brief
+Verify VLAN configuration, displays VLANs and their assigned ports.
+
+show interfaces trunk
+verify the trunk connection 
+
+copy running-config startup-config
+Save the configuration
+
+Create the router sub-interface for VLAN 10
+interface fa0/0.10
+encapsulation dot1Q 10
+ip address 192.168.1.1 255.255.255.0
+exit
