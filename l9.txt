@@ -1,0 +1,61 @@
+========== BASIC CLI COMMANDS ==========
+
+enable (en)
+Enters privileged EXEC mode.
+
+configure terminal (conf t)
+Enters global configuration mode.
+
+exit
+Returns to the previous configuration mode.
+
+end
+Returns directly to privileged EXEC mode.
+
+
+========== RIP ROUTING ==========
+
+router rip
+Enters RIP routing configuration mode.
+
+version 1
+Configures RIP Version 1 (classful routing).
+
+version 2
+Configures RIP Version 2 (classless routing).
+
+no auto-summary
+Disables automatic classful network summarization.
+
+passive-interface fa0/0
+Prevents outgoing RIP updates through FastEthernet0/0.
+
+no passive-interface fa0/0
+Allows outgoing RIP updates through FastEthernet0/0 again.
+
+no router rip
+Disables the entire RIP routing process.
+
+
+========== VERIFICATION & TROUBLESHOOTING ==========
+
+show ip protocols
+Displays routing protocols, versions, timers and participating networks.
+
+show ip interface brief
+Displays interface names, IP addresses and operational status.
+
+show running-config
+Displays the router's currently active configuration.
+
+show startup-config
+Displays the saved router configuration.
+
+show controllers serial2/0
+Displays serial interface information, including DCE/DTE and clock rate.
+
+tracert 192.168.1.98
+Displays the router hops through which a packet travels (PC command).
+
+traceroute 192.168.1.98
+Displays the router hops towards a destination (router command).
