@@ -1,0 +1,261 @@
+========== LAB 07 — ACCESS CONTROL LISTS (ACLs) ==========
+
+---------- BASIC CLI COMMANDS ----------
+
+enable
+Enter privileged EXEC mode.
+
+configure terminal
+Enter global configuration mode.
+
+interface fa0/0
+Enter configuration mode of FastEthernet0/0.
+
+exit
+Return to the previous configuration mode.
+
+end
+Return directly to privileged EXEC mode.
+
+
+---------- STANDARD NUMBERED ACL ----------
+
+access-list 2 deny host 192.168.10.10
+Block all IPv4 packets originating from this specific IP.
+
+access-list 2 permit 192.168.10.0 0.0.0.255
+Allow packets originating from the 192.168.10.0/24 network.
+
+access-list 2 deny 192.168.0.0 0.0.255.255
+Block packets originating from the 192.168.0.0/16 network.
+
+access-list 2 permit 192.0.0.0 0.255.255.255
+Allow packets originating from the 192.0.0.0/8 network.
+
+access-list 2 permit any
+Allow all remaining source IP addresses.
+
+access-list 2 deny any
+Block all remaining source IP addresses.
+
+
+---------- STANDARD NAMED ACL ----------
+
+ip access-list standard SALES-BLOCK
+Create a named standard ACL called SALES-BLOCK.
+
+deny host 40.0.0.2
+Block packets originating from this specific IP.
+
+permit any
+Allow packets from all remaining source IP addresses.
+
+deny any
+Block packets from all remaining source IP addresses.
+
+
+---------- EXTENDED NUMBERED ACL ----------
+
+access-list 100 deny icmp host 40.0.0.2 host 10.0.0.2 echo
+Block ICMP Echo Requests from Sales to Finance.
+
+access-list 100 permit ip any any
+Allow all remaining IPv4 traffic.
+
+
+---------- EXTENDED NAMED ACL ----------
+
+ip access-list extended PING-ONEWAY
+Create a named extended ACL called PING-ONEWAY.
+
+remark Block ping from Sales to Finance
+Add a description to the ACL without affecting traffic.
+
+deny icmp host 40.0.0.2 host 10.0.0.2 echo
+Block ping requests from Sales to Finance.
+
+deny icmp host 40.0.0.2 host 30.0.0.2 echo
+Block ping requests from Sales to Marketing.
+
+deny icmp host 40.0.0.2 host 10.0.0.2 echo-reply
+Block ping replies travelling from Sales to Finance.
+
+deny icmp host 40.0.0.2 host 10.0.0.2
+Block all ICMP messages from Sales to Finance.
+
+deny ip host 40.0.0.2 host 10.0.0.2
+Block all IPv4 traffic from Sales to Finance.
+
+deny icmp host 40.0.0.2 any echo
+Block Sales from initiating pings to any destination.
+
+permit ip any any
+Allow all remaining IPv4 traffic.
+
+deny ip any any
+Block all remaining IPv4 traffic.
+
+
+---------- NETWORK-BASED EXTENDED ACL ----------
+
+ip access-list extended MRK-BLOCK
+Create a named extended ACL called MRK-BLOCK.
+
+deny icmp 10.0.0.0 0.255.255.255 30.0.0.0 0.255.255.255 echo
+Block ping requests from the entire Finance network to the Marketing network.
+
+deny icmp 10.0.0.0 0.255.255.255 30.0.0.0 0.255.255.255
+Block all ICMP traffic from Finance to Marketing.
+
+deny ip 10.0.0.0 0.255.255.255 30.0.0.0 0.255.255.255
+Block all IPv4 traffic from Finance to Marketing.
+
+
+---------- PORT-BASED EXTENDED ACL ----------
+
+deny tcp host 40.0.0.2 host 30.0.0.2 eq 80
+Block HTTP traffic from Sales to Marketing.
+
+deny tcp host 40.0.0.2 host 30.0.0.2 eq 443
+Block HTTPS traffic from Sales to Marketing.
+
+deny tcp host 40.0.0.2 host 30.0.0.2 eq 22
+Block SSH traffic from Sales to Marketing.
+
+deny tcp host 40.0.0.2 host 30.0.0.2 eq 23
+Block Telnet traffic from Sales to Marketing.
+
+
+---------- APPLYING ACLs ----------
+
+ip access-group 2 in
+Apply numbered ACL 2 to incoming packets on the selected interface.
+
+ip access-group 2 out
+Apply numbered ACL 2 to outgoing packets on the selected interface.
+
+ip access-group PING-ONEWAY in
+Apply the named ACL to incoming packets on the selected interface.
+
+ip access-group PING-ONEWAY out
+Apply the named ACL to outgoing packets on the selected interface.
+
+
+---------- REMOVING AND DELETING ACLs ----------
+
+no ip access-group 2 in
+Remove numbered ACL 2 from the interface's inbound direction.
+
+no ip access-group PING-ONEWAY in
+Remove the named ACL from the interface's inbound direction.
+
+no ip access-group PING-ONEWAY out
+Remove the named ACL from the interface's outbound direction.
+
+no access-list 2
+Completely delete numbered ACL 2.
+
+no ip access-list standard SALES-BLOCK
+Completely delete the named standard ACL.
+
+no ip access-list extended PING-ONEWAY
+Completely delete the named extended ACL.
+
+
+---------- VERIFICATION COMMANDS ----------
+
+show access-lists
+Display all configured ACLs and their packet match counts.
+
+show access-lists PING-ONEWAY
+Display a specific ACL and its rules.
+
+show ip access-lists
+Display all configured IPv4 ACLs.
+
+show ip interface fa0/0
+Display interface information including applied inbound and outbound ACLs.
+
+show running-config
+Display the complete active router configuration.
+
+
+========== COMPLETE EXAMPLE 1 — ONE-WAY PING ==========
+
+enable
+configure terminal
+ip access-list extended PING-ONEWAY
+deny icmp host 40.0.0.2 host 10.0.0.2 echo
+deny icmp host 40.0.0.2 host 30.0.0.2 echo
+permit ip any any
+exit
+interface fa0/0
+ip access-group PING-ONEWAY in
+exit
+end
+
+
+========== COMPLETE EXAMPLE 2 — BLOCK NETWORK ==========
+
+enable
+configure terminal
+ip access-list extended MRK-BLOCK
+deny icmp 10.0.0.0 0.255.255.255 30.0.0.0 0.255.255.255 echo
+permit ip any any
+exit
+interface fa1/0
+ip access-group MRK-BLOCK in
+exit
+end
+
+
+========== IMPORTANT THEORY TO REMEMBER ==========
+
+Standard ACL = Source IP only.
+Extended ACL = Source IP, destination IP, protocol and ports.
+
+Standard ACL Range = 1-99 and 1300-1999.
+Extended ACL Range = 100-199 and 2000-2699.
+
+Standard ACL = Place close to destination.
+Extended ACL = Place close to source.
+
+in = Packets entering the router interface.
+out = Packets leaving the router interface.
+
+host = Match one specific IP address.
+any = Match every IP address.
+echo = ICMP Echo Request.
+echo-reply = ICMP Echo Reply.
+icmp = ICMP traffic.
+ip = All IPv4 protocols.
+tcp = TCP traffic.
+udp = UDP traffic.
+eq = Equal to the specified port.
+
+ip access-list = Create a named ACL.
+ip access-group = Apply an ACL.
+
+ACL rules are checked from top to bottom.
+Processing stops at the first matching rule.
+Every ACL has an implicit deny at the end.
+Only one IPv4 ACL per interface per direction is allowed.
+
+
+========== WILDCARD MASKS ==========
+
+Wildcard Mask = 255.255.255.255 - Subnet Mask
+
+/8  = 0.255.255.255
+/16 = 0.0.255.255
+/24 = 0.0.0.255
+/25 = 0.0.0.127
+/26 = 0.0.0.63
+/27 = 0.0.0.31
+/28 = 0.0.0.15
+/29 = 0.0.0.7
+/30 = 0.0.0.3
+/32 = 0.0.0.0
+
+0 = Corresponding bit must match.
+1 = Corresponding bit can be ignored.
