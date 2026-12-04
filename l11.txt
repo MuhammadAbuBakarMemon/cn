@@ -1,0 +1,153 @@
+========== LAB 11 - WIRELESS NETWORKS & NAT ==========
+
+---------- BASIC CLI COMMANDS ----------
+
+enable
+Enters privileged EXEC mode.
+
+configure terminal
+Enters global configuration mode.
+
+interface FastEthernet0/0
+Enters the configuration mode of the specified interface.
+
+interface Serial2/0
+Enters the configuration mode of the specified serial interface.
+
+exit
+Returns to the previous configuration mode.
+
+end
+Returns directly to privileged EXEC mode.
+
+
+---------- NAT INTERFACE CONFIGURATION ----------
+
+ip nat inside
+Marks the interface facing the internal network.
+
+ip nat outside
+Marks the interface facing the external network.
+
+
+---------- STATIC NAT ----------
+
+ip nat inside source static 192.168.3.2 200.0.0.10
+Creates a permanent one-to-one mapping between a private and a translated IP address.
+
+
+---------- ACCESS CONTROL LISTS FOR NAT ----------
+
+access-list 1 permit 192.168.1.0 0.0.0.255
+Allows the entire 192.168.1.0/24 network to undergo NAT translation.
+
+access-list 1 permit 192.168.1.2 0.0.0.0
+Allows a specific IP address to undergo NAT translation.
+
+access-list 1 permit host 192.168.1.2
+Alternative method of selecting a specific IP address for NAT.
+
+access-list 1 deny any
+Excludes all remaining IP addresses from NAT translation.
+
+no access-list 1
+Deletes access list number 1.
+
+
+---------- DYNAMIC NAT ----------
+
+ip nat pool NAT-POOL 209.165.200.226 209.165.200.240 netmask 255.255.255.224
+Creates a pool of public IP addresses for NAT translation.
+
+ip nat inside source list 1 pool NAT-POOL
+Translates IP addresses matching ACL 1 using available addresses from NAT-POOL.
+
+
+---------- PAT / NAT OVERLOAD (USING INTERFACE) ----------
+
+ip nat inside source list 1 interface Serial2/0 overload
+Allows multiple private IP addresses to share the IP address of Serial2/0 using PAT.
+
+
+---------- PAT / NAT OVERLOAD (USING POOL) ----------
+
+ip nat pool ccna 50.0.0.1 50.0.0.1 netmask 255.0.0.0
+Creates a NAT pool containing only one translated IP address.
+
+ip nat inside source list 1 pool ccna overload
+Allows multiple private IP addresses to share addresses from the ccna pool using PAT.
+
+
+---------- NAT VERIFICATION & TROUBLESHOOTING ----------
+
+show ip nat translations
+Displays the current NAT translation table.
+
+show ip nat statistics
+Displays NAT statistics, interface roles, pools and translation counts.
+
+clear ip nat translation *
+Clears all dynamic NAT translations.
+
+show access-lists
+Displays all configured access control lists.
+
+show ip interface brief
+Displays interface IP addresses and operational status.
+
+show controllers serial2/0
+Displays serial interface information, including whether it is DCE or DTE.
+
+show ip route
+Displays the router's routing table.
+
+show running-config
+Displays the router's currently active configuration.
+
+
+---------- CONNECTIVITY TESTING ----------
+
+ping 200.0.0.10
+Tests connectivity with the translated IP address of the server.
+
+ipconfig
+Displays the IP configuration of a PC.
+
+
+========== WIRESHARK DISPLAY FILTERS ==========
+
+http
+Displays HTTP packets.
+
+http.request
+Displays HTTP request packets.
+
+http.response
+Displays HTTP response packets.
+
+http.request.method == "GET"
+Displays HTTP GET requests.
+
+tcp
+Displays all TCP packets.
+
+tcp.port == 80
+Displays TCP packets having source or destination port 80.
+
+ip.src == 192.168.1.2
+Displays packets originating from the specified IP address.
+
+ip.dst == 192.168.1.2
+Displays packets destined for the specified IP address.
+
+ip.addr == 192.168.1.2
+Displays packets originating from or destined for the specified IP address.
+
+tcp.flags.syn == 1
+Displays TCP packets with the SYN flag set.
+
+tcp.stream == 0
+Displays packets belonging to TCP stream number 0.
+
+icmp
+Displays all ICMP packets.
