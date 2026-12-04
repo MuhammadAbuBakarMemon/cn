@@ -1,0 +1,224 @@
+# COMPUTER NETWORKS LAB 12 — VLAN & INTER-VLAN ROUTING
+## Complete Cisco CLI Command Reference
+
+========================================
+1. BASIC SWITCH / ROUTER COMMANDS
+========================================
+
+enable
+- Enters Privileged EXEC mode.
+
+configure terminal
+- Enters Global Configuration mode.
+
+config t
+- Shortcut for configure terminal.
+
+exit
+- Moves one configuration level backwards.
+
+end
+- Exits configuration mode and returns to Privileged EXEC mode.
+
+========================================
+2. VLAN CONFIGURATION COMMANDS
+========================================
+
+vlan 10
+- Creates VLAN 10 and enters VLAN configuration mode.
+
+vlan 20
+- Creates VLAN 20 and enters VLAN configuration mode.
+
+name SALES
+- Assigns the name SALES to the currently selected VLAN.
+
+name IT
+- Assigns the name IT to the currently selected VLAN.
+
+========================================
+3. SWITCH INTERFACE CONFIGURATION
+========================================
+
+interface fa0/1
+- Enters configuration mode for switch interface FastEthernet 0/1.
+
+interface fa0/2
+- Enters configuration mode for switch interface FastEthernet 0/2.
+
+interface fa0/3
+- Enters configuration mode for switch interface FastEthernet 0/3.
+
+interface fa0/4
+- Enters configuration mode for switch interface FastEthernet 0/4.
+
+interface fa0/5
+- Enters configuration mode for switch interface FastEthernet 0/5.
+
+int fa0/1
+- Shortcut for interface fa0/1.
+
+switchport mode access
+- Configures the selected switch port as an access port.
+
+switchport mode trunk
+- Configures the selected switch port as a trunk port.
+
+switchport access vlan 10
+- Assigns the selected access port to VLAN 10.
+
+switchport access vlan 20
+- Assigns the selected access port to VLAN 20.
+
+interface range fa0/1-4
+- Selects multiple switch interfaces (Fa0/1 through Fa0/4) simultaneously.
+
+interface range fa0/1-2
+- Selects switch interfaces Fa0/1 and Fa0/2 simultaneously.
+
+interface range fa0/3-4
+- Selects switch interfaces Fa0/3 and Fa0/4 simultaneously.
+
+========================================
+4. ROUTER INTERFACE CONFIGURATION
+========================================
+
+interface fa0/0
+- Enters configuration mode for the router's physical FastEthernet 0/0 interface.
+
+no shutdown
+- Administratively enables the selected interface.
+
+interface fa0/0.10
+- Creates or enters sub-interface 0/10 on physical interface Fa0/0.
+
+interface fa0/0.20
+- Creates or enters sub-interface 0/20 on physical interface Fa0/0.
+
+========================================
+5. INTER-VLAN ROUTING COMMANDS
+========================================
+
+encapsulation dot1Q 10
+- Configures IEEE 802.1Q tagging and associates the sub-interface with VLAN 10.
+
+encapsulation dot1Q 20
+- Configures IEEE 802.1Q tagging and associates the sub-interface with VLAN 20.
+
+ip address 192.168.1.1 255.255.255.0
+- Assigns IP address 192.168.1.1 with subnet mask 255.255.255.0 to the selected router sub-interface (VLAN 10 gateway).
+
+ip address 192.168.2.1 255.255.255.0
+- Assigns IP address 192.168.2.1 with subnet mask 255.255.255.0 to the selected router sub-interface (VLAN 20 gateway).
+
+========================================
+6. CONNECTIVITY TESTING
+========================================
+
+ping 192.168.1.20
+- Tests connectivity with the device having IP address 192.168.1.20.
+
+ping 192.168.2.10
+- Tests connectivity with the device having IP address 192.168.2.10.
+
+ping 192.168.2.20
+- Tests connectivity with the device having IP address 192.168.2.20.
+
+========================================
+7. COMPLETE SWITCH CONFIGURATION
+========================================
+
+enable
+configure terminal
+
+vlan 10
+name SALES
+
+vlan 20
+name IT
+
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+
+interface fa0/2
+switchport mode access
+switchport access vlan 10
+
+interface fa0/3
+switchport mode access
+switchport access vlan 20
+
+interface fa0/4
+switchport mode access
+switchport access vlan 20
+
+interface fa0/5
+switchport mode trunk
+
+========================================
+8. COMPLETE ROUTER CONFIGURATION
+========================================
+
+enable
+configure terminal
+
+interface fa0/0
+no shutdown
+
+interface fa0/0.10
+encapsulation dot1Q 10
+ip address 192.168.1.1 255.255.255.0
+
+interface fa0/0.20
+encapsulation dot1Q 20
+ip address 192.168.2.1 255.255.255.0
+
+========================================
+9. IMPORTANT SHORTCUTS
+========================================
+
+en
+- Shortcut for enable.
+
+conf t
+- Shortcut for configure terminal.
+
+int
+- Shortcut for interface.
+
+int fa0/1
+- Shortcut for interface fa0/1.
+
+int range fa0/1-4
+- Shortcut for interface range fa0/1-4.
+
+ip add
+- Shortcut for ip address.
+
+========================================
+10. IMPORTANT COMMAND SYNTAX
+========================================
+
+interface TYPE PORT
+- Selects a physical interface.
+- Example: interface fa0/1
+
+interface TYPE PORT.SUBPORT
+- Selects a router sub-interface.
+- Example: interface fa0/0.10
+
+switchport access vlan VLAN_ID
+- Assigns an access port to a specific VLAN.
+- Example: switchport access vlan 10
+
+encapsulation dot1Q VLAN_ID
+- Associates a router sub-interface with a specific VLAN.
+- Example: encapsulation dot1Q 10
+
+ip address IP_ADDRESS SUBNET_MASK
+- Assigns an IP address and subnet mask to an interface.
+
+========================================
+END OF COMMAND REFERENCE
+========================================
