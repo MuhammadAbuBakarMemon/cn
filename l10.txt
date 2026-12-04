@@ -1,0 +1,137 @@
+================ LAB 10: OSPF & BGP ================
+
+GENERAL CLI COMMANDS
+--------------------
+
+enable
+- Enters privileged EXEC mode.
+
+configure terminal (config t)
+- Enters global configuration mode.
+
+exit
+- Returns to the previous configuration mode.
+
+end
+- Returns directly to privileged EXEC mode.
+
+
+OSPF CONFIGURATION
+------------------
+
+router ospf <process-id>
+- Starts an OSPF routing process.
+
+network <network-IP> <wildcard-mask> area <area-id>
+- Enables OSPF on matching interfaces and assigns them to an area.
+
+router-id <router-id>
+- Manually assigns a unique identifier to the OSPF router.
+
+no router ospf <process-id>
+- Removes the specified OSPF routing process.
+
+
+OSPF VERIFICATION
+-----------------
+
+show ip ospf
+- Displays OSPF process information.
+
+show ip ospf neighbor
+- Displays OSPF neighbors and their adjacency states.
+
+show ip ospf database
+- Displays the OSPF link-state database.
+
+show ip ospf interface
+- Displays OSPF interface information, costs, areas and timers.
+
+show ip route ospf
+- Displays routes learned through OSPF.
+
+
+BGP CONFIGURATION
+-----------------
+
+router bgp <AS-number>
+- Enables BGP on the router for the specified autonomous system.
+
+neighbor <neighbor-IP> remote-as <neighbor-AS>
+- Establishes a BGP neighbor relationship with another router.
+
+network <network-IP> mask <subnet-mask>
+- Advertises a network that has an exact matching routing table entry.
+
+no router bgp <AS-number>
+- Removes the BGP routing process.
+
+
+BGP VERIFICATION
+----------------
+
+show ip bgp
+- Displays the BGP routing table and AS paths.
+
+show ip bgp summary
+- Displays BGP session status and received prefix counts.
+
+show ip bgp neighbors
+- Displays detailed information about BGP neighbors.
+
+show ip route bgp
+- Displays routes installed through BGP.
+
+
+GENERAL ROUTING VERIFICATION
+----------------------------
+
+show ip protocols
+- Displays configured routing protocols and their information.
+
+
+================ CONFIGURATION EXAMPLES ================
+
+OSPF:
+
+enable
+configure terminal
+router ospf 1
+network 10.0.0.0 0.255.255.255 area 0
+network 20.0.0.0 0.255.255.255 area 0
+end
+
+
+BGP:
+
+enable
+configure terminal
+router bgp 1
+neighbor 172.16.0.2 remote-as 71
+network 10.0.0.0 mask 255.0.0.0
+end
+
+
+================ IMPORTANT POINTS ================
+
+OSPF uses wildcard masks.
+BGP uses subnet masks.
+
+Wildcard mask = 255.255.255.255 - Subnet mask
+
+OSPF process IDs do not need to match.
+OSPF area IDs must match on shared links.
+BGP remote-as must match the neighboring router's AS.
+
+OSPF automatically discovers neighbors.
+BGP neighbors must be manually specified in this lab.
+
+OSPF administrative distance = 110
+External BGP administrative distance = 20
+Internal BGP administrative distance = 200
+
+OSPF routing table code = O
+BGP routing table code = B
+
+OSPF successful adjacency state = FULL
+BGP successful session state = Established
